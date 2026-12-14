@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-12-14T20:34:12",
+  "versions": {
+    "python": "3.12.16",
+    "opencv": "5.1.0",
+    "fastapi": "0.168.0"
+  },
+  "suites": [
+    {
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 7.43,
+      "failures": [],
+      "suite": "1_units_regression",
+      "returncode": 0,
+      "wall_s": 9.91,
+      "kind": "pytest",
+      "files": [
+        "tests/test_units.py",
+        "tests/test_case_study.py",
+        "tests/test_hardening.py"
+      ]
+    },
+    {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 2.48,
+      "failures": [],
+      "suite": "2_api_integration",
+      "returncode": 0,
+      "wall_s": 4.91,
+      "kind": "pytest",
+      "files": [
+        "tests/integration/test_api_e2e.py"
+      ]
+    },
+    {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 3.77,
+      "failures": [],
+      "suite": "3_live_server_e2e",
+      "returncode": 0,
+      "wall_s": 6.09,
+      "kind": "pytest",
+      "files": [
+        "tests/integration/test_live_server.py"
+      ]
+    },
+    {
+      "suite": "4_cli_integration",
+      "kind": "cli",
+      "returncode": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 13.37,
+      "checks": [
+        {
+          "check": "run_case_study.py (exit 0, TP=10 FP=0 FN=0)",
+          "passed": true,
+          "seconds": 1.36,
+          "metrics": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "mean_iou": 0.7571244726650892,
+            "iou_threshold": 0.5
+          },
+          "output_tail": null
+        },
+        {
+          "check": "run_ablation.py --limit 60 (4 configs, FP collapse C2<C1)",
+          "passed": true,
+          "seconds": 12.01,
+          "summary": {
+            "C1_raw_diff": {
+              "tp": 329,
+              "fp": 21480,
+              "fn": 46,
+              "tp6": 215,
+              "fp6": 21594,
+              "fn6": 160,
+              "images": 60,
+              "precision": 0.0151,
+              "recall": 0.8773,
+              "detection_f1": 0.0297,
+              "six_class_precision": 0.0099,
+              "six_class_recall": 0.5733,
+              "six_class_f1": 0.0194,
+              "fp_per_image": 358.0,
+              "avg_candidate_ms": 58.05
+            },
+            "C2_morph": {
+              "tp": 362,
+              "fp": 162,
+              "fn": 13,
+              "tp6": 220,
+              "fp6": 304,
+              "fn6": 155,
+              "images": 60,
+              "precision": 0.6908,
+              "recall": 0.9653,
+              "detection_f1": 0.8053,
+              "six_class_precision": 0.4198,
+              "six_class_recall": 0.5867,
+              "six_class_f1": 0.4894,
+              "fp_per_image": 2.7,
+              "avg_candidate_ms": 7.14
+            },
+            "C3_min_area": {
+              "tp": 349,
+              "fp": 81,
+              "fn": 26,
+              "tp6": 211,
+              "fp6": 219,
+              "fn6": 164,
+              "images": 60,
+              "precision": 0.8116,
+              "recall": 0.9307,
+              "detection_f1": 0.8671,
+              "six_class_precision": 0.4907,
+              "six_class_recall": 0.5627,
+              "six_class_f1": 0.5242,
+              "fp_per_image": 1.35,
+              "avg_candidate_ms": 6.85
+            },
+            "C4_topology": {
+              "tp": 349,
+              "fp": 81,
+              "fn": 26,
+              "tp6": 301,
+              "fp6": 129,
+              "fn6": 74,
+              "images": 60,
+              "precision": 0.8116,
+              "recall": 0.9307,
+              "detection_f1": 0.8671,
+              "six_class_precision": 0.7,
+              "six_class_recall": 0.8027,
+              "six_class_f1": 0.7478,
+              "fp_per_image": 1.35,
+              "avg_candidate_ms": 6.49
+            }
+          },
+          "output_tail": null
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 35.1,
+  "total_passed": 64,
+  "total_failed": 0,
+  "total_skipped": 0,
+  "ok": true
+}

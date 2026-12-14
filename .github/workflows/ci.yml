@@ -1,0 +1,77 @@
+name: Smart PCB AOI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint & security rules with ruff (E,F,W,B,S)
+        run: ruff check aoi api validation scripts tests
+
+      - name: SAST security scan with bandit (PyCQA/bandit)
+        run: bandit -r aoi api validation scripts -q -ll
+
+      - name: Static type check with mypy (python/mypy)
+        run: mypy aoi api --ignore-missing-imports
+
+      - name: Dead code check with vulture
+        run: vulture aoi api validation scripts --min-confidence 85
+
+      - name: Dependency CVE scan with pip-audit (pypa/pip-audit)
+        run: pip-audit -r requirements.txt
+
+      - name: Unit, case-study & hardening tests with coverage (>= 80%)
+        run: pytest tests/test_units.py tests/test_case_study.py tests/test_hardening.py --cov=aoi --cov-fail-under=80
+
+      - name: Full test harness (unit + API + live server + CLI)
+        run: python scripts/run_all_tests.py
+
+      - name: Cross-artifact consistency check
+        run: python scripts/check_consistency.py
+
+  dashboard-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: aoi-dashboard/package-lock.json
+
+      - name: Install dashboard dependencies
+        working-directory: aoi-dashboard
+        run: npm ci
+
+      - name: Audit JavaScript dependencies (GitHub Advisory DB)
+        working-directory: aoi-dashboard
+        run: npm audit --audit-level=moderate
+
+      - name: Typecheck and static export build
+        working-directory: aoi-dashboard
+        run: npm run typecheck && npm run build

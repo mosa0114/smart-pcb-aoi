@@ -1,0 +1,258 @@
+{
+  "run_id": "case_44000012",
+  "sample_id": "44000012",
+  "ok": true,
+  "error": null,
+  "alignment": {
+    "method": "phase",
+    "rmse_px": 0.732,
+    "accepted": true,
+    "notes": [
+      "phase: raw metric 0.732px",
+      "ECC skipped: coarse metric 0.732px <= 1.0px"
+    ]
+  },
+  "timings_ms": {
+    "0-1 input": 0.0,
+    "2 preprocess": 3.07,
+    "3 registration": 36.71,
+    "4 segmentation": 2.23,
+    "5 difference": 0.98,
+    "6 morphology": 3.2,
+    "7 classify": 4.38,
+    "9 decision": 0.05
+  },
+  "total_ms": 55.4,
+  "decision": {
+    "disposition": "FAIL",
+    "counts": {
+      "Critical": 4,
+      "Warning": 4,
+      "Minor": 2
+    },
+    "reasons": [
+      "4 critical defect(s): electrical continuity or isolation is affected"
+    ],
+    "ipc_class": "IPC-A-600 Class 2",
+    "signoff_required": true,
+    "notice": "Decision support output. Not an acceptance authority: a qualified inspector must review every defect and sign off the final disposition against the applicable specification before the board is released or scrapped."
+  },
+  "register": [
+    {
+      "id": 1,
+      "defect": "open",
+      "severity": "Critical",
+      "copper": "loss",
+      "count": "1 -> 2",
+      "x_mm": 18.13,
+      "y_mm": 25.1,
+      "area_mm2": 0.12,
+      "iou": 0.686,
+      "evidence": [
+        "window components 1 -> 2: trace interrupted"
+      ]
+    },
+    {
+      "id": 2,
+      "defect": "short",
+      "severity": "Critical",
+      "copper": "gain",
+      "count": "2 -> 1",
+      "x_mm": 20.55,
+      "y_mm": 10.9,
+      "area_mm2": 0.133,
+      "iou": 0.748,
+      "evidence": [
+        "window components 2 -> 1: conductors joined"
+      ]
+    },
+    {
+      "id": 3,
+      "defect": "open",
+      "severity": "Critical",
+      "copper": "loss",
+      "count": "1 -> 1",
+      "x_mm": 21.49,
+      "y_mm": 13.94,
+      "area_mm2": 0.158,
+      "iou": 0.587,
+      "evidence": [
+        "neck opening (5 px ellipse) disconnects trace"
+      ]
+    },
+    {
+      "id": 4,
+      "defect": "short",
+      "severity": "Critical",
+      "copper": "gain",
+      "count": "2 -> 1",
+      "x_mm": 28.5,
+      "y_mm": 18.5,
+      "area_mm2": 0.117,
+      "iou": 0.611,
+      "evidence": [
+        "window components 2 -> 1: conductors joined"
+      ]
+    },
+    {
+      "id": 5,
+      "defect": "mousebite",
+      "severity": "Warning",
+      "copper": "loss",
+      "count": "1 -> 1",
+      "x_mm": 15.86,
+      "y_mm": 16.08,
+      "area_mm2": 0.09,
+      "iou": 0.833,
+      "evidence": [
+        "edge notch on conductor, trace remains connected"
+      ]
+    },
+    {
+      "id": 6,
+      "defect": "spur",
+      "severity": "Warning",
+      "copper": "gain",
+      "count": "1 -> 1",
+      "x_mm": 21.06,
+      "y_mm": 24.0,
+      "area_mm2": 0.193,
+      "iou": 0.847,
+      "evidence": [
+        "reaches existing copper (1 region(s)) - protrusion"
+      ]
+    },
+    {
+      "id": 7,
+      "defect": "spur",
+      "severity": "Warning",
+      "copper": "gain",
+      "count": "1 -> 1",
+      "x_mm": 24.24,
+      "y_mm": 29.2,
+      "area_mm2": 0.268,
+      "iou": 0.824,
+      "evidence": [
+        "reaches existing copper (1 region(s)) - protrusion"
+      ]
+    },
+    {
+      "id": 8,
+      "defect": "mousebite",
+      "severity": "Warning",
+      "copper": "loss",
+      "count": "1 -> 1",
+      "x_mm": 26.57,
+      "y_mm": 19.83,
+      "area_mm2": 0.06,
+      "iou": 0.753,
+      "evidence": [
+        "edge notch on conductor, trace remains connected"
+      ]
+    },
+    {
+      "id": 9,
+      "defect": "spurious_copper",
+      "severity": "Minor",
+      "copper": "gain",
+      "count": "0 -> 1",
+      "x_mm": 12.2,
+      "y_mm": 27.75,
+      "area_mm2": 0.443,
+      "iou": 0.841,
+      "evidence": [
+        "isolated copper island in insulating region"
+      ]
+    },
+    {
+      "id": 10,
+      "defect": "pinhole",
+      "severity": "Minor",
+      "copper": "loss",
+      "count": "1 -> 1",
+      "x_mm": 29.55,
+      "y_mm": 29.5,
+      "area_mm2": 0.443,
+      "iou": 0.841,
+      "evidence": [
+        "surrounded by copper (100% of ring)"
+      ]
+    }
+  ],
+  "metrics": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "mean_matched_iou": 0.7571,
+    "gt_count": 10
+  },
+  "published_reference": {
+    "matched": "10 / 10",
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "mean_iou": 0.7087,
+    "processing_ms": 148.1
+  },
+  "stage_images": {
+    "stage_0": "/stages/stage_0.png",
+    "stage_1": "/stages/stage_1.png",
+    "stage_2": "/stages/stage_2.png",
+    "stage_3": "/stages/stage_3.png",
+    "stage_4": "/stages/stage_4.png",
+    "stage_5": "/stages/stage_5.png",
+    "stage_6": "/stages/stage_6.png",
+    "stage_7": "/stages/stage_7.png",
+    "stage_8": "/stages/stage_8.png",
+    "stage_9": "/stages/stage_9.png"
+  },
+  "zoom_gallery_url": "/stages/zoom_gallery.png",
+  "settings": {
+    "coarse_method": "phase",
+    "ecc_enabled": true,
+    "ecc_max_iters": 60,
+    "ecc_eps": 1e-07,
+    "ecc_half_res": true,
+    "rmse_gate_px": 2.5,
+    "rmse_reject_px": 25.0,
+    "patch_grid": 12,
+    "patch_size": 24,
+    "local_refine": true,
+    "local_step": 128,
+    "local_window": 160,
+    "local_max_shift": 6.0,
+    "local_min_cc": 0.35,
+    "ecc_skip_px": 1.0,
+    "local_skip_px": 1.0,
+    "clahe_clip": 2.0,
+    "clahe_grid": 8,
+    "bilateral_d": 5,
+    "bilateral_sigma_color": 40,
+    "bilateral_sigma_space": 40,
+    "segmentation_method": "otsu",
+    "adaptive_block": 31,
+    "adaptive_c": 8,
+    "border_exclude_px": 4,
+    "opening_px": 3,
+    "closing_px": 5,
+    "min_area_px": 24,
+    "max_area_px": 6000,
+    "count_window_margin_px": 20,
+    "neck_opening_px": 2,
+    "neck_max_px": 3,
+    "ring_dilate_px": 4,
+    "spur_touch_px": 2,
+    "scale_px_per_mm": 20.0,
+    "origin_u_px": 0.0,
+    "origin_v_px": 640.0,
+    "image_width": 640,
+    "image_height": 640,
+    "marking_margin_px": 10,
+    "fail_on_critical": true,
+    "fail_on_warning_count": 3,
+    "ipc_class": "IPC-A-600 Class 2",
+    "require_human_signoff": true,
+    "data_dir": "c:\\Users\\rfgrt\\Downloads\\Smart_PCB_AOI_Platform_complete\\Smart_PCB_AOI_Platform\\data",
+    "output_dir": "c:\\Users\\rfgrt\\Downloads\\Smart_PCB_AOI_Platform_complete\\Smart_PCB_AOI_Platform\\data\\runs"
+  }
+}

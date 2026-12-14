@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart PCB AOI Platform</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">AOI</span>
+    <div>
+      <h1>Smart PCB AOI Platform</h1>
+      <p class="sub">Reference-comparison optical inspection for CNC-milled boards</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <label>Station
+      <select id="station-select"></select>
+    </label>
+    <button id="btn-settings" class="ghost">Settings</button>
+  </div>
+</header>
+
+<div class="disclaimer-bar">
+  Decision support only - final acceptance requires a qualified inspector's sign-off
+  applying the full board specification and documented acceptance criteria.
+</div>
+
+<main class="layout">
+  <aside class="sidebar">
+    <section class="panel">
+      <h2>New inspection</h2>
+      <label class="field">DeepPCB test pair
+        <select id="pair-select"></select>
+      </label>
+      <button id="btn-run" class="primary">Run inspection</button>
+      <div class="divider"></div>
+      <label class="field">Reference image (golden)
+        <input type="file" id="file-ref" accept="image/*">
+      </label>
+      <label class="field">Inspection image
+        <input type="file" id="file-test" accept="image/*">
+      </label>
+      <button id="btn-upload" class="secondary">Inspect uploaded pair</button>
+      <div id="run-status" class="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Recent inspections</h2>
+      <ul id="inspection-list" class="insp-list"></ul>
+    </section>
+  </aside>
+
+  <section class="content">
+    <div id="empty-state" class="empty">
+      <h2>No inspection selected</h2>
+      <p>Run an inspection on a DeepPCB test pair or upload your own
+      reference / inspection images. Every stage image, the defect register and
+      the board decision are stored for audit.</p>
+    </div>
+
+    <div id="detail" class="hidden">
+      <div id="decision-banner" class="banner">
+        <div class="banner-main">
+          <span id="decision-text" class="decision">FAIL</span>
+          <span id="decision-standard" class="standard"></span>
+        </div>
+        <p id="decision-rule" class="rule"></p>
+        <p id="decision-disclaimer" class="fineprint"></p>
+      </div>
+
+      <div class="meta-row" id="meta-row"></div>
+
+      <div class="panel">
+        <h2>Processing stages</h2>
+        <div id="stage-thumbs" class="thumbs"></div>
+        <div class="stage-view">
+          <img id="stage-main" alt="stage image">
+          <p id="stage-caption" class="caption"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Defect register</h2>
+          <div class="dl">
+            <a id="dl-csv" class="ghost" href="#" target="_blank">CSV</a>
+            <a id="dl-json" class="ghost" href="#" target="_blank">JSON</a>
+            <a id="dl-pdf" class="ghost" href="#" target="_blank">PDF report</a>
+          </div>
+        </div>
+        <table class="register">
+          <thead>
+            <tr><th>ID</th><th>Class</th><th>Severity</th><th>Dir</th>
+                <th>N ref&#8594;test</th><th>X (mm)</th><th>Y (mm)</th>
+                <th>Area (mm&#178;)</th></tr>
+          </thead>
+          <tbody id="register-body"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Stage timings</h2>
+        <table class="timings" id="timings-table"></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="settings-modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="settings-title">Station settings</h2>
+      <button id="btn-settings-close" class="ghost">Close</button>
+    </div>
+    <p class="fineprint">Every value below is calibratable per hardware station.
+    Changing imaging settings invalidates the px/mm scale (Phase 9).</p>
+    <textarea id="settings-json" spellcheck="false"></textarea>
+    <div class="modal-actions">
+      <button id="btn-settings-save" class="primary">Save settings</button>
+      <span id="settings-status" class="status"></span>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

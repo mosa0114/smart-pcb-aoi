@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "defect": "open",
+    "severity": "Critical",
+    "copper": "loss",
+    "count": "1 -> 2",
+    "x_mm": 18.13,
+    "y_mm": 25.1,
+    "area_mm2": 0.12,
+    "iou": 0.686,
+    "evidence": [
+      "window components 1 -> 2: trace interrupted"
+    ]
+  },
+  {
+    "id": 2,
+    "defect": "short",
+    "severity": "Critical",
+    "copper": "gain",
+    "count": "2 -> 1",
+    "x_mm": 20.55,
+    "y_mm": 10.9,
+    "area_mm2": 0.133,
+    "iou": 0.748,
+    "evidence": [
+      "window components 2 -> 1: conductors joined"
+    ]
+  },
+  {
+    "id": 3,
+    "defect": "open",
+    "severity": "Critical",
+    "copper": "loss",
+    "count": "1 -> 1",
+    "x_mm": 21.49,
+    "y_mm": 13.94,
+    "area_mm2": 0.158,
+    "iou": 0.587,
+    "evidence": [
+      "neck opening (5 px ellipse) disconnects trace"
+    ]
+  },
+  {
+    "id": 4,
+    "defect": "short",
+    "severity": "Critical",
+    "copper": "gain",
+    "count": "2 -> 1",
+    "x_mm": 28.5,
+    "y_mm": 18.5,
+    "area_mm2": 0.117,
+    "iou": 0.611,
+    "evidence": [
+      "window components 2 -> 1: conductors joined"
+    ]
+  },
+  {
+    "id": 5,
+    "defect": "mousebite",
+    "severity": "Warning",
+    "copper": "loss",
+    "count": "1 -> 1",
+    "x_mm": 15.86,
+    "y_mm": 16.08,
+    "area_mm2": 0.09,
+    "iou": 0.833,
+    "evidence": [
+      "edge notch on conductor, trace remains connected"
+    ]
+  },
+  {
+    "id": 6,
+    "defect": "spur",
+    "severity": "Warning",
+    "copper": "gain",
+    "count": "1 -> 1",
+    "x_mm": 21.06,
+    "y_mm": 24.0,
+    "area_mm2": 0.193,
+    "iou": 0.847,
+    "evidence": [
+      "reaches existing copper (1 region(s)) - protrusion"
+    ]
+  },
+  {
+    "id": 7,
+    "defect": "spur",
+    "severity": "Warning",
+    "copper": "gain",
+    "count": "1 -> 1",
+    "x_mm": 24.24,
+    "y_mm": 29.2,
+    "area_mm2": 0.268,
+    "iou": 0.824,
+    "evidence": [
+      "reaches existing copper (1 region(s)) - protrusion"
+    ]
+  },
+  {
+    "id": 8,
+    "defect": "mousebite",
+    "severity": "Warning",
+    "copper": "loss",
+    "count": "1 -> 1",
+    "x_mm": 26.57,
+    "y_mm": 19.83,
+    "area_mm2": 0.06,
+    "iou": 0.753,
+    "evidence": [
+      "edge notch on conductor, trace remains connected"
+    ]
+  },
+  {
+    "id": 9,
+    "defect": "spurious_copper",
+    "severity": "Minor",
+    "copper": "gain",
+    "count": "0 -> 1",
+    "x_mm": 12.2,
+    "y_mm": 27.75,
+    "area_mm2": 0.443,
+    "iou": 0.841,
+    "evidence": [
+      "isolated copper island in insulating region"
+    ]
+  },
+  {
+    "id": 10,
+    "defect": "pinhole",
+    "severity": "Minor",
+    "copper": "loss",
+    "count": "1 -> 1",
+    "x_mm": 29.55,
+    "y_mm": 29.5,
+    "area_mm2": 0.443,
+    "iou": 0.841,
+    "evidence": [
+      "surrounded by copper (100% of ring)"
+    ]
+  }
+]

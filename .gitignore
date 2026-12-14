@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# Runtime mutable state
+data/runs/
+data/spool/
+data/aoi_runs.db
+data/station_settings.json
+dist/
+
+# Next.js build internals (keep prebuilt static export `out/`)
+aoi-dashboard/node_modules/
+aoi-dashboard/.next/
+aoi-dashboard/npm-debug.log*
+
+.schemathesis/

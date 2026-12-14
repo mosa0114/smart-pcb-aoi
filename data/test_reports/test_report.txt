@@ -1,0 +1,20 @@
+==========================================================================
+SMART PCB AOI PLATFORM - TEST REPORT
+==========================================================================
+generated : 2026-12-14T20:34:12
+versions  : python 3.12.16  opencv 5.1.0  fastapi 0.168.0
+overall   : ALL SUITES PASSED   (64 passed, 0 failed, 0 skipped, 35.1 s)
+--------------------------------------------------------------------------
+[PASS] 1_units_regression     passed=43 failed=0 skipped=0 (7.43 s)
+[PASS] 2_api_integration      passed=14 failed=0 skipped=0 (2.48 s)
+[PASS] 3_live_server_e2e      passed=5 failed=0 skipped=0 (3.77 s)
+[PASS] 4_cli_integration      passed=2 failed=0 skipped=0 (13.37 s)
+       [PASS] run_case_study.py (exit 0, TP=10 FP=0 FN=0) (1.36 s)
+       [PASS] run_ablation.py --limit 60 (4 configs, FP collapse C2<C1) (12.01 s)
+--------------------------------------------------------------------------
+Pass criteria highlights:
+  - case study DeepPCB 44000012: 10/10 matched, FP=0, FN=0, mean IoU >= 0.70
+  - ablation: false-positive collapse after morphology (C2 << C1)
+  - live server: real uvicorn process driven over HTTP (dashboard + API)
+  - decision support notice + mandatory human sign-off gate present
+==========================================================================
