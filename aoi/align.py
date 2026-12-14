@@ -167,8 +167,8 @@ def patch_displacement_rmse(
                 continue  # skip flat patches (no texture to track)
             # Aperture-problem filter: require 2D gradient support so straight
             # parallel traces cannot drift arbitrarily along their axis.
-            gx = cv2.Sobel(tpl, cv2.CV_32F, 1, 0, ksize=3)
-            gy = cv2.Sobel(tpl, cv2.CV_32F, 0, 1, ksize=3)
+            gx = np.asarray(cv2.Sobel(tpl, cv2.CV_32F, 1, 0, ksize=3), dtype=np.float32)
+            gy = np.asarray(cv2.Sobel(tpl, cv2.CV_32F, 0, 1, ksize=3), dtype=np.float32)
             ixx = float(np.mean(gx * gx))
             iyy = float(np.mean(gy * gy))
             ixy = float(np.mean(gx * gy))
@@ -422,8 +422,8 @@ def align(ref: np.ndarray, test: np.ndarray, settings: StationSettings) -> Align
         else:
             # On periodic trace grids, patch RMSE can suffer from aliasing even
             # when the local shift field materially reduces pixel mismatch.
-            mae_before = float(np.mean(cv2.absdiff(ref, warped)))
-            mae_after = float(np.mean(cv2.absdiff(ref, refined)))
+            mae_before = float(np.mean(np.asarray(cv2.absdiff(ref, warped), dtype=np.float32)))
+            mae_after = float(np.mean(np.asarray(cv2.absdiff(ref, refined), dtype=np.float32)))
             if best_rmse > settings.rmse_gate_px and mae_after < mae_before * 0.90:
                 result.shift_field = (map_x, map_y)
                 result.rmse_px = min(best_rmse, rmse_r)

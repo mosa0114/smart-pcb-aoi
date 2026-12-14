@@ -93,8 +93,8 @@ def _to_inspection_gray(ref_bgr: np.ndarray, test_bgr: np.ndarray) -> Tuple[np.n
         tst_g = np.clip(t_ch * scale, 0.0, 255.0).astype(np.uint8)
         return ref_g, tst_g
 
-    ref_g = cv2.cvtColor(ref_bgr, cv2.COLOR_BGR2GRAY) if ref_bgr.ndim == 3 else ref_bgr.copy()
-    tst_g = cv2.cvtColor(test_bgr, cv2.COLOR_BGR2GRAY) if test_bgr.ndim == 3 else test_bgr.copy()
+    ref_g = np.asarray(cv2.cvtColor(ref_bgr, cv2.COLOR_BGR2GRAY), dtype=np.uint8) if ref_bgr.ndim == 3 else ref_bgr.copy()
+    tst_g = np.asarray(cv2.cvtColor(test_bgr, cv2.COLOR_BGR2GRAY), dtype=np.uint8) if test_bgr.ndim == 3 else test_bgr.copy()
     return ref_g, tst_g
 
 
@@ -153,7 +153,7 @@ def _stabilize_continuous_tone(
 
     r_s = cv2.GaussianBlur(ref_gray, (3, 3), 0)
     t_s = cv2.GaussianBlur(aligned_gray, (3, 3), 0)
-    d_s = cv2.absdiff(r_s, t_s)
+    d_s = np.asarray(cv2.absdiff(r_s, t_s), dtype=np.uint8)
 
     sample = d_s[inside_mask] if (inside_mask is not None and inside_mask.any()) else d_s.ravel()
     p95 = float(np.percentile(sample, 95)) if sample.size else 0.0
@@ -230,10 +230,11 @@ def _sift_homography(
     inliers = int(mask.sum()) if (H is not None and mask is not None) else 0
     if H is None or inliers < 12:
         return None, 0
-    det = float(np.linalg.det(H[:2, :2]))
+    H_arr = np.asarray(H, dtype=np.float64)
+    det = float(np.linalg.det(H_arr[:2, :2]))
     if not np.isfinite(det) or abs(det) < 1e-4 or abs(det) > 1e4:
         return None, 0
-    return H.astype(np.float64), inliers
+    return H_arr, inliers
 
 
 def _warp_with_valid(
@@ -259,8 +260,8 @@ def _score_alignment(
     mask: Optional[np.ndarray] = None,
 ) -> float:
     if mask is not None and mask.any():
-        return float(np.mean(cv2.absdiff(ref_gray[mask], warped_gray[mask])))
-    return float(np.mean(cv2.absdiff(ref_gray, warped_gray)))
+        return float(np.mean(np.asarray(cv2.absdiff(ref_gray[mask], warped_gray[mask]), dtype=np.float32)))
+    return float(np.mean(np.asarray(cv2.absdiff(ref_gray, warped_gray), dtype=np.float32)))
 
 
 def normalize_inspection_pair(
