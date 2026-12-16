@@ -22,3 +22,9 @@ aoi-dashboard/.next/
 aoi-dashboard/npm-debug.log*
 
 .schemathesis/
+
+# Graphify local cache/state (keep GRAPH_REPORT.md, graph.json, graph.html)
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/manifest.json
+

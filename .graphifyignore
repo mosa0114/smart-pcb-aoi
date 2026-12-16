@@ -1,0 +1,9 @@
+# Exclude datasets, compiled exports, and generated reports from the AST knowledge graph
+data/
+deliverables/
+aoi-dashboard/out/
+aoi-dashboard/node_modules/
+aoi-dashboard/.next/
+aoi-dashboard/public/
+aoi-dashboard/package-lock.json
+graphify-out/
