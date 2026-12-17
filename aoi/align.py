@@ -201,10 +201,10 @@ def patch_displacement_rmse(
                 if abs(den) > 1e-9:
                     ry = py + float(np.clip(0.5 * (ct - cb) / den, -0.5, 0.5))
             # displacement of the patch centre relative to nominal position
-            gx = x0 + rx
-            gy = y0 + ry
-            dxs.append(gx - (x - patch // 2))
-            dys.append(gy - (y - patch // 2))
+            match_x = x0 + rx
+            match_y = y0 + ry
+            dxs.append(match_x - (x - patch // 2))
+            dys.append(match_y - (y - patch // 2))
     if len(dxs) < 8:
         return float("inf"), 0.0, []
     dx = np.array(dxs, dtype=np.float64)
